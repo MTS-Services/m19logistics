@@ -39,6 +39,20 @@ const CompletedDeliveryDetailModal = ({ delivery, onClose }) => {
               <dt className="text-xs font-semibold tracking-wide text-gray-500 uppercase">Address</dt>
               <dd className="mt-1 font-medium text-gray-900">{delivery.deliveryAddress}</dd>
             </div>
+            {delivery.collectionPoints?.length > 0 && (
+              <div className="sm:col-span-2">
+                <dt className="text-xs font-semibold tracking-wide text-gray-500 uppercase">
+                  Collection From
+                </dt>
+                <dd className="mt-1 font-medium text-gray-900">
+                  <ul className="list-disc space-y-1 pl-5">
+                    {delivery.collectionPoints.map((point, index) => (
+                      <li key={`${delivery.id}-cp-${index}`}>{point}</li>
+                    ))}
+                  </ul>
+                </dd>
+              </div>
+            )}
             <div>
               <dt className="text-xs font-semibold tracking-wide text-gray-500 uppercase">Completed</dt>
               <dd className="mt-1 font-medium text-gray-900">{delivery.completedAt}</dd>
