@@ -46,12 +46,14 @@ const CompletedDeliveries = () => {
               (d.customer && d.customer.customerProfile && d.customer.customerProfile.depotAddress) ||
               '',
             deliveryAddress: d.deliveryAddress || '',
+            collectionPoints: Array.isArray(d.collectionPoints) ? d.collectionPoints : [],
             date: d.deliveryDate ? new Date(d.deliveryDate).toISOString().split('T')[0] : '',
             timeSlot: d.timeSlot || '',
             completedAt: d.deliveredAt ? new Date(d.deliveredAt).toLocaleString() : d.updatedAt ? new Date(d.updatedAt).toLocaleString() : '',
             receivedBy: d.receivedBy || '',
             driverNotes: (d.driverFeedback && d.driverFeedback.notes) || d.specialInstructions || '',
             photoUrl: d.photoUrl || '',
+            photoUrls: Array.isArray(d.photoUrls) ? d.photoUrls : [],
             signatureUrl: d.signatureUrl || '',
             status: d.status || '',
           }));
@@ -270,6 +272,18 @@ const CompletedDeliveries = () => {
                       </label>
                       <p className="text-sm text-gray-900">{selectedDelivery.deliveryAddress}</p>
                     </div>
+                    {selectedDelivery.collectionPoints?.length > 0 && (
+                      <div className="md:col-span-2">
+                        <label className="mb-1 block text-sm font-medium text-gray-700">
+                          Collection From
+                        </label>
+                        <ul className="list-disc space-y-1 pl-5 text-sm text-gray-900">
+                          {selectedDelivery.collectionPoints.map((point, index) => (
+                            <li key={`${selectedDelivery.id}-cp-${index}`}>{point}</li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
                     <div>
                       <label className="mb-1 block text-sm font-medium text-gray-700">
                         Delivery Date

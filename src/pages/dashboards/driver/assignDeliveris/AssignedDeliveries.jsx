@@ -9,6 +9,8 @@ import {
   CheckCircle,
   XCircle,
   Check,
+  Warehouse,
+  PackageOpen,
 } from 'lucide-react';
 import { toast } from 'react-toastify';
 import { getDriverDeliveries, respondToDelivery } from '../../../../services/driverService';
@@ -74,6 +76,7 @@ const AssignedDeliveries = () => {
                   d.customer.customerProfile.depotAddress) ||
                 '',
               deliveryAddress: d.deliveryAddress || '',
+              collectionPoints: Array.isArray(d.collectionPoints) ? d.collectionPoints : [],
               date: d.deliveryDate ? new Date(d.deliveryDate).toISOString().split('T')[0] : '',
               timeSlot: d.timeSlot || '',
               instructions: d.specialInstructions || '',
@@ -300,8 +303,6 @@ const AssignedDeliveries = () => {
     // Set white background
     ctx.fillStyle = '#FFFFFF';
     ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-    // console.log('Signature cleared');
   };
 
   // Initialize canvas when modal opens
@@ -327,8 +328,6 @@ const AssignedDeliveries = () => {
         const x = (touch.clientX - rect.left) * scaleX;
         const y = (touch.clientY - rect.top) * scaleY;
 
-        // console.log('Touch position:', { x, y });
-
         ctx.strokeStyle = '#000000';
         ctx.lineWidth = 2;
         ctx.lineCap = 'round';
@@ -341,7 +340,6 @@ const AssignedDeliveries = () => {
       const handleTouchMove = (e) => {
         if (!isDrawingRef.current) return;
 
-        // console.log('Touch move');
         e.preventDefault();
 
         const touch = e.touches[0];
@@ -357,7 +355,6 @@ const AssignedDeliveries = () => {
       };
 
       const handleTouchEnd = (e) => {
-        // console.log('Touch end');
         if (isDrawingRef.current) {
           e.preventDefault();
         }
@@ -382,9 +379,6 @@ const AssignedDeliveries = () => {
 
   // Submit completion
   const handleProofUploadSuccess = (responseData) => {
-    // console.log('Proof upload success callback data:', responseData);
-    // console.log('photoUrls array:', responseData?.photoUrls);
-
     setProofUploadResponse(responseData);
     setShowCompleteModal(false);
     setShowFinalCompleteModal(true);
@@ -411,11 +405,8 @@ const AssignedDeliveries = () => {
       ctx.fillStyle = '#FFFFFF';
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-      // console.log('Canvas initialized with white background');
-
       // Native touch event handlers with passive: false
       const handleTouchStart = (e) => {
-        // console.log('Touch start detected');
         e.preventDefault();
         isDrawingRef.current = true;
 
@@ -439,7 +430,6 @@ const AssignedDeliveries = () => {
       const handleTouchMove = (e) => {
         if (!isDrawingRef.current) return;
 
-        // console.log('Touch move');
         e.preventDefault();
 
         const touch = e.touches[0];
@@ -455,7 +445,6 @@ const AssignedDeliveries = () => {
       };
 
       const handleTouchEnd = (e) => {
-        // console.log('Touch end');
         if (isDrawingRef.current) {
           e.preventDefault();
         }
@@ -474,7 +463,7 @@ const AssignedDeliveries = () => {
   const handleCall = (phone) => {
     window.location.href = `tel:${phone}`;
   };
-  // console.log(deliveries)
+
   return (
     <div className="p-2 sm:p-6">
       <div className="space-y-6">
@@ -550,20 +539,58 @@ const AssignedDeliveries = () => {
                                   {delivery.customerPhone}
                                 </a>
                               </div>
-                              <div className="flex flex-col sm:flex-row sm:items-start gap-2 text-sm text-gray-600">
-                                <MapPin className="h-4 w-4 shrink-0 mt-0.5" />
-                                <div>
-                                  <p className="font-medium">Depot:</p>
-                                  <p>{delivery.depotAddress}</p>
+                              {(delivery.depotAddress ||
+                                delivery.deliveryAddress ||
+                                delivery.collectionPoints?.length > 0) && (
+                                <div className="rounded-md border border-gray-100 bg-gray-50/80 p-3 space-y-2.5">
+                                  {delivery.depotAddress && (
+                                    <div className="flex items-start gap-2.5 text-sm text-gray-600">
+                                      <Warehouse className="mt-0.5 h-4 w-4 shrink-0 text-slate-500" />
+                                      <div className="min-w-0">
+                                        <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+                                          Depot
+                                        </p>
+                                        <p className="font-medium text-gray-800">
+                                          {delivery.depotAddress}
+                                        </p>
+                                      </div>
+                                    </div>
+                                  )}
+                                  {delivery.collectionPoints?.length > 0 && (
+                                    <div className="flex items-start gap-2.5 text-sm text-gray-600">
+                                      <PackageOpen className="mt-0.5 h-4 w-4 shrink-0 text-indigo-600" />
+                                      <div className="min-w-0">
+                                        <p className="text-xs font-semibold uppercase tracking-wide text-indigo-700">
+                                          Collection From
+                                        </p>
+                                        <ul className="mt-0.5 space-y-0.5">
+                                          {delivery.collectionPoints.map((point, index) => (
+                                            <li
+                                              key={`${delivery.id}-cp-${index}`}
+                                              className="font-medium text-gray-800"
+                                            >
+                                              {point}
+                                            </li>
+                                          ))}
+                                        </ul>
+                                      </div>
+                                    </div>
+                                  )}
+                                  {delivery.deliveryAddress && (
+                                    <div className="flex items-start gap-2.5 text-sm text-gray-600">
+                                      <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-teal-600" />
+                                      <div className="min-w-0">
+                                        <p className="text-xs font-semibold uppercase tracking-wide text-teal-700">
+                                          Delivery
+                                        </p>
+                                        <p className="font-medium text-gray-800">
+                                          {delivery.deliveryAddress}
+                                        </p>
+                                      </div>
+                                    </div>
+                                  )}
                                 </div>
-                              </div>
-                              <div className="flex flex-col sm:flex-row sm:items-start gap-2 text-sm text-gray-600">
-                                <MapPin className="h-4 w-4 shrink-0 mt-0.5" />
-                                <div>
-                                  <p className="font-medium">Delivery:</p>
-                                  <p>{delivery.deliveryAddress}</p>
-                                </div>
-                              </div>
+                              )}
                               <div className="flex items-center gap-2 text-sm text-gray-600">
                                 <Calendar className="h-4 w-4 shrink-0" />
                                 <span>

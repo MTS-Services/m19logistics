@@ -122,6 +122,8 @@ const ViewDetailsModal = ({ delivery, onClose, formatDate, formatCurrency, getSt
             receivedBy: full.receivedBy ?? delivery.receivedBy,
             deliveredAt: full.deliveredAt ?? delivery.deliveredAt,
             driverFeedback: full.driverFeedback ?? delivery.driverFeedback ?? null,
+            collectionPoints: full.collectionPoints ?? delivery.collectionPoints ?? [],
+            contractorRate: full.contractorRate ?? delivery.contractorRate ?? null,
           };
           setDetail(merged);
         }
@@ -222,6 +224,31 @@ const ViewDetailsModal = ({ delivery, onClose, formatDate, formatCurrency, getSt
                     <p className="font-medium text-gray-900">{data.address}</p>
                   </div>
                 </div>
+                {Array.isArray(data.collectionPoints) && data.collectionPoints.length > 0 && (
+                  <div className="flex items-start gap-2">
+                    <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-gray-400" />
+                    <div>
+                      <p className="text-base text-gray-500 uppercase">Collection From</p>
+                      <ul className="mt-1 list-disc space-y-1 pl-5">
+                        {data.collectionPoints.map((point, index) => (
+                          <li key={`${point}-${index}`} className="font-medium text-gray-900">
+                            {point}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                )}
+                {data.contractorRate != null && data.contractorRate !== '' && (
+                  <div className="flex items-start gap-2">
+                    <div>
+                      <p className="text-base text-gray-500 uppercase">Contractor Rate</p>
+                      <p className="font-medium text-gray-900">
+                        £{Number(data.contractorRate).toFixed(2)}
+                      </p>
+                    </div>
+                  </div>
+                )}
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div className="flex items-start gap-2">
                     <Calendar className="mt-0.5 h-4 w-4 shrink-0 text-gray-400" />
