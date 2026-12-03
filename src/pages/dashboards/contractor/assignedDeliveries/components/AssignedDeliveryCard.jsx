@@ -8,6 +8,8 @@ import {
   CheckCircle,
   XCircle,
   Check,
+  Warehouse,
+  PackageOpen,
 } from 'lucide-react';
 import { formatMoney } from '../../contractorDummyData';
 
@@ -54,22 +56,54 @@ const AssignedDeliveryCard = ({ delivery, onAccept, onDecline, onComplete }) => 
                   {delivery.customerPhone}
                 </a>
               </div>
-              {delivery.depotAddress && (
-                <div className="flex items-start gap-2">
-                  <MapPin className="mt-0.5 h-4 w-4 shrink-0" />
-                  <div>
-                    <p className="font-medium">Depot:</p>
-                    <p>{delivery.depotAddress}</p>
-                  </div>
+              {(delivery.depotAddress ||
+                delivery.deliveryAddress ||
+                delivery.collectionPoints?.length > 0) && (
+                <div className="space-y-2.5 rounded-md border border-gray-100 bg-gray-50/80 p-3">
+                  {delivery.depotAddress && (
+                    <div className="flex items-start gap-2.5">
+                      <Warehouse className="mt-0.5 h-4 w-4 shrink-0 text-slate-500" />
+                      <div className="min-w-0">
+                        <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+                          Depot
+                        </p>
+                        <p className="font-medium text-gray-800">{delivery.depotAddress}</p>
+                      </div>
+                    </div>
+                  )}
+                  {delivery.collectionPoints?.length > 0 && (
+                    <div className="flex items-start gap-2.5">
+                      <PackageOpen className="mt-0.5 h-4 w-4 shrink-0 text-indigo-600" />
+                      <div className="min-w-0">
+                        <p className="text-sm font-semibold uppercase tracking-wide text-indigo-700">
+                          Collection From
+                        </p>
+                        <ul className="mt-0.5 space-y-0.5">
+                          {delivery.collectionPoints.map((point, index) => (
+                            <li
+                              key={`${delivery.id}-cp-${index}`}
+                              className="font-medium text-gray-800"
+                            >
+                              {point}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    </div>
+                  )}
+                  {delivery.deliveryAddress && (
+                    <div className="flex items-start gap-2.5">
+                      <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-teal-600" />
+                      <div className="min-w-0">
+                        <p className="text-xs font-semibold uppercase tracking-wide text-teal-700">
+                          Delivery
+                        </p>
+                        <p className="font-medium text-gray-800">{delivery.deliveryAddress}</p>
+                      </div>
+                    </div>
+                  )}
                 </div>
               )}
-              <div className="flex items-start gap-2">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0" />
-                <div>
-                  <p className="font-medium">Delivery:</p>
-                  <p>{delivery.deliveryAddress}</p>
-                </div>
-              </div>
               <div className="flex items-center gap-2">
                 <Calendar className="h-4 w-4 shrink-0" />
                 <span>

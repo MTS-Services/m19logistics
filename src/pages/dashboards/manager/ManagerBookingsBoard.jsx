@@ -93,6 +93,10 @@ const ManagerBookingsBoard = () => {
           distanceSurcharge: delivery.distanceSurcharge,
           subtotal: delivery.subtotal,
           vatAmount: delivery.vatAmount,
+          collectionPoints: Array.isArray(delivery.collectionPoints)
+            ? delivery.collectionPoints
+            : [],
+          contractorRate: delivery.contractorRate ?? null,
         }));
         setDeliveries(mappedDeliveries);
       } else {
