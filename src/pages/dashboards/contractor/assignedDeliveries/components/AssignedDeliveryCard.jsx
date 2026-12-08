@@ -33,9 +33,6 @@ const AssignedDeliveryCard = ({ delivery, onAccept, onDecline, onComplete }) => 
               >
                 {delivery.status}
               </span>
-              <span className="text-sm font-semibold text-teal-700">
-                {formatMoney(delivery.amount)}
-              </span>
             </div>
 
             {delivery.weight && (
@@ -121,6 +118,21 @@ const AssignedDeliveryCard = ({ delivery, onAccept, onDecline, onComplete }) => 
         </div>
 
         <div className="flex w-full flex-col gap-2 lg:ml-6 lg:w-auto lg:min-w-45">
+          {((delivery.contractorRate != null && delivery.contractorRate !== '') ||
+            delivery.amount != null) && (
+            <div className="rounded-md border border-teal-200 bg-teal-50 px-4 py-3 text-center">
+              <p className="text-xs font-semibold uppercase tracking-wide text-teal-700">
+                Job Rate
+              </p>
+              <p className="mt-0.5 text-xl font-bold text-teal-900">
+                {formatMoney(
+                  delivery.contractorRate != null && delivery.contractorRate !== ''
+                    ? delivery.contractorRate
+                    : delivery.amount
+                )}
+              </p>
+            </div>
+          )}
           <a
             href={`tel:${delivery.customerPhone}`}
             className="flex items-center justify-center gap-2 rounded-md border border-teal-300 bg-teal-50 px-4 py-2 text-sm font-medium text-teal-700 transition-all hover:bg-teal-100"

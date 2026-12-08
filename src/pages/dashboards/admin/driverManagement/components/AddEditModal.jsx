@@ -8,6 +8,7 @@ import {
   emptyContractorFields,
   validateContractorFields,
   buildContractorPayload,
+  normalizePayTypeForUI,
 } from '../../components/driverTypeUtils';
 
 const AddEditModal = ({ isEdit = false, driver = null, onClose, onSuccess }) => {
@@ -45,8 +46,8 @@ const AddEditModal = ({ isEdit = false, driver = null, onClose, onSuccess }) => 
     sortCode: driver?.bank?.sortCode || '',
     accountNumber: driver?.bank?.accountNumber || '',
     bankReference: driver?.bank?.reference || '',
-    payType: driver?.payStructure?.payType || 'Weekly',
-    rate: driver?.payStructure?.rate ?? '',
+    payType: normalizePayTypeForUI(driver?.payStructure?.payType || driver?.payType),
+    rate: driver?.payStructure?.rate ?? driver?.rate ?? '',
   });
 
   const handleChange = (e) => {
@@ -104,18 +105,19 @@ const AddEditModal = ({ isEdit = false, driver = null, onClose, onSuccess }) => 
         toast.success(response.data.message || 'Driver updated successfully');
       } else {
         const createPayload = {
-          email: formData.email,
+          email: formData.email.trim(),
+          username: formData.username?.trim() || undefined,
           password: formData.password,
-          fullName: formData.fullName,
-          phone: formData.phone,
+          fullName: formData.fullName.trim(),
+          phone: formData.phone.trim(),
           role: 'DRIVER',
           isActive: formData.isActive,
           isActiveDriver: formData.isActiveDriver,
           driverType: formData.driverType,
           vehicleRegistration:
             formData.driverType === DRIVER_TYPE.CONTRACTOR
-              ? formData.vanRegistration
-              : formData.vehicleRegistration,
+              ? formData.vanRegistration.trim()
+              : formData.vehicleRegistration.trim(),
         };
 
         if (formData.driverType === DRIVER_TYPE.CONTRACTOR) {

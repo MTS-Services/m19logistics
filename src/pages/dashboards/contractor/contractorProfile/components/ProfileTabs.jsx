@@ -1,9 +1,10 @@
-import { User, Truck, CreditCard } from 'lucide-react';
+import { User, Truck, CreditCard, Lock } from 'lucide-react';
 
 const tabs = [
   { id: 'personal', label: 'Personal Details', icon: User },
   { id: 'vehicle', label: 'Vehicle Details', icon: Truck },
   { id: 'bank', label: 'Bank & Pay', icon: CreditCard },
+  { id: 'security', label: 'Security', icon: Lock },
 ];
 
 const ProfileTabs = ({ activeTab, onTabChange }) => {

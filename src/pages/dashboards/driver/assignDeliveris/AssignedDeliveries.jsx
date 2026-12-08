@@ -13,15 +13,41 @@ import {
   PackageOpen,
 } from 'lucide-react';
 import { toast } from 'react-toastify';
-import { getDriverDeliveries, respondToDelivery } from '../../../../services/driverService';
+import {
+  getDriverDeliveries,
+  respondToDelivery,
+  getContractorProfile,
+} from '../../../../services/driverService';
+import { useAuth } from '../../../../context/AuthContext';
 import Pagination from '../../../../components/Pagination';
 import Loading from '../../../../components/Loading';
 import DeclineModal from './DeclineModal';
 import CompleteProofModal from './CompleteProofModal';
 import FinalCompleteModal from './FinalCompleteModal';
 
+const PAY_TYPE_LABELS = {
+  DAILY: 'Daily',
+  WEEKLY: 'Weekly',
+  FORTNIGHTLY: 'Fortnightly',
+  FOUR_WEEKLY: 'Four Weekly',
+  RATE_ON_JOB: 'Rate on Job',
+};
+
+const formatPayTypeLabel = (payType) => {
+  if (!payType) return '';
+  const key = String(payType).toUpperCase();
+  if (PAY_TYPE_LABELS[key]) return PAY_TYPE_LABELS[key];
+  return String(payType)
+    .toLowerCase()
+    .split('_')
+    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+    .join(' ');
+};
+
 const AssignedDeliveries = () => {
+  const { isContractor } = useAuth();
   const [deliveries, setDeliveries] = useState([]);
+  const [contractorPay, setContractorPay] = useState({ payType: '', rate: null });
   const [loading, setLoading] = useState(false);
   const [acceptingId, setAcceptingId] = useState(null);
   const [currentPage, setCurrentPage] = useState(1);
@@ -51,15 +77,28 @@ const AssignedDeliveries = () => {
     comments: '',
   });
 
-  // Fetch all ALLOCATED deliveries on component mount
+  // Fetch ALLOCATED deliveries (+ contractor pay structure when needed)
   useEffect(() => {
     let isMounted = true;
 
     const loadAssignedDeliveries = async () => {
       setLoading(true);
       try {
-        const response = await getDriverDeliveries('ALLOCATED');
+        const [response, profileRes] = await Promise.all([
+          getDriverDeliveries('ALLOCATED'),
+          isContractor
+            ? getContractorProfile().catch(() => null)
+            : Promise.resolve(null),
+        ]);
         if (!isMounted) return;
+
+        if (profileRes?.success && profileRes?.data) {
+          const profile = profileRes.data.driverProfile || profileRes.data;
+          setContractorPay({
+            payType: profile.payType || profileRes.data.payType || '',
+            rate: profile.rate ?? profileRes.data.rate ?? null,
+          });
+        }
 
         if (response && response.success && response.data) {
           // Normalize API fields to the UI shape
@@ -77,6 +116,13 @@ const AssignedDeliveries = () => {
                 '',
               deliveryAddress: d.deliveryAddress || '',
               collectionPoints: Array.isArray(d.collectionPoints) ? d.collectionPoints : [],
+              // Only real per-job rate — never fall back to customer totalPrice
+              contractorRate:
+                d.contractorRate != null && d.contractorRate !== ''
+                  ? d.contractorRate
+                  : d.jobRate != null && d.jobRate !== ''
+                    ? d.jobRate
+                    : null,
               date: d.deliveryDate ? new Date(d.deliveryDate).toISOString().split('T')[0] : '',
               timeSlot: d.timeSlot || '',
               instructions: d.specialInstructions || '',
@@ -108,7 +154,7 @@ const AssignedDeliveries = () => {
     return () => {
       isMounted = false;
     };
-  }, []);
+  }, [isContractor]);
 
   // Handle Accept Delivery
   const handleAccept = async (delivery) => {
@@ -610,6 +656,31 @@ const AssignedDeliveries = () => {
 
                       {/* Actions */}
                       <div className="flex flex-col gap-2 lg:ml-6 lg:min-w-45">
+                        {delivery.contractorRate != null && delivery.contractorRate !== '' ? (
+                          <div className="rounded-md border border-teal-200 bg-teal-50 px-4 py-3 text-center">
+                            <p className="text-xs font-semibold uppercase tracking-wide text-teal-700">
+                              Job Rate
+                            </p>
+                            <p className="mt-0.5 text-xl font-bold text-teal-900">
+                              £{Number(delivery.contractorRate).toFixed(2)}
+                            </p>
+                          </div>
+                        ) : isContractor && contractorPay.payType ? (
+                          <div className="rounded-md border border-slate-200 bg-slate-50 px-4 py-3 text-center">
+                            <p className="text-xs font-semibold uppercase tracking-wide text-slate-600">
+                              Pay Structure
+                            </p>
+                            <p className="mt-0.5 text-base font-bold text-slate-900">
+                              {formatPayTypeLabel(contractorPay.payType)}
+                              {contractorPay.rate != null && contractorPay.rate !== '' && (
+                                <span className="text-slate-700">
+                                  {' '}
+                                  · £{Number(contractorPay.rate).toFixed(2)}
+                                </span>
+                              )}
+                            </p>
+                          </div>
+                        ) : null}
                         <button
                           onClick={() => handleCall(delivery.customerPhone)}
                           className="flex items-center justify-center gap-2 rounded-md border border-teal-300 bg-teal-50 px-4 py-2 text-sm font-medium text-teal-700 transition-all hover:bg-teal-100"

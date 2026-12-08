@@ -48,6 +48,25 @@ export const RATE_ON_JOB = 'Rate on Job';
 
 export const PAY_TYPES = ['Daily', 'Weekly', 'Fortnightly', 'Four Weekly', RATE_ON_JOB];
 
+const PAY_TYPE_API_MAP = {
+  Daily: 'DAILY',
+  Weekly: 'WEEKLY',
+  Fortnightly: 'FORTNIGHTLY',
+  'Four Weekly': 'FOUR_WEEKLY',
+  'Rate on Job': 'RATE_ON_JOB',
+};
+
+const PAY_TYPE_UI_MAP = {
+  DAILY: 'Daily',
+  WEEKLY: 'Weekly',
+  FORTNIGHTLY: 'Fortnightly',
+  FOUR_WEEKLY: 'Four Weekly',
+  RATE_ON_JOB: 'Rate on Job',
+};
+
+export const normalizePayTypeForUI = (value) => PAY_TYPE_UI_MAP[value] || value || 'Weekly';
+export const normalizePayTypeForApi = (value) => PAY_TYPE_API_MAP[value] || value;
+
 export const emptyContractorFields = {
   tradingName: '',
   contactName: '',
@@ -96,6 +115,7 @@ export function validateContractorFields(formData) {
   return errors;
 }
 
+/** Flat contractor fields expected by POST/PUT /api/admin/users (and drivers update). */
 export function buildContractorPayload(formData) {
   return {
     driverType: DRIVER_TYPE.CONTRACTOR,
@@ -103,28 +123,22 @@ export function buildContractorPayload(formData) {
     contactName: formData.contactName?.trim() || '',
     address: formData.address.trim(),
     tradingAddress: formData.tradingAddress.trim(),
-    driversLicenceNumber: formData.driversLicenceNumber.trim(),
-    vatRegistered: !!formData.vatRegistered,
+    driverLicenseNumber: formData.driversLicenceNumber.trim(),
+    isVatRegistered: !!formData.vatRegistered,
     vatNumber: formData.vatRegistered ? formData.vatNumber.trim() : '',
-    vehicle: {
-      vanRegistration: formData.vanRegistration.trim(),
-      make: formData.vehicleMake?.trim() || '',
-      model: formData.vehicleModel?.trim() || '',
-      motExpiry: formData.motExpiry,
-      insuranceExpiry: formData.insuranceExpiry || null,
-      goodsInTransitExpiry: formData.goodsInTransitExpiry || null,
-      publicLiabilityExpiry: formData.publicLiabilityExpiry || null,
-    },
-    bank: {
-      bankName: formData.bankName?.trim() || '',
-      accountName: formData.accountName?.trim() || '',
-      sortCode: formData.sortCode?.trim() || '',
-      accountNumber: formData.accountNumber?.trim() || '',
-      reference: formData.bankReference?.trim() || '',
-    },
-    payStructure: {
-      payType: formData.payType,
-      rate: Number(formData.rate),
-    },
+    vehicleRegistration: formData.vanRegistration.trim(),
+    vehicleMake: formData.vehicleMake?.trim() || '',
+    vehicleModel: formData.vehicleModel?.trim() || '',
+    motExpiry: formData.motExpiry || null,
+    insuranceExpiry: formData.insuranceExpiry || null,
+    goodsInTransitExpiry: formData.goodsInTransitExpiry || null,
+    publicLiabilityExpiry: formData.publicLiabilityExpiry || null,
+    bankName: formData.bankName?.trim() || '',
+    accountName: formData.accountName?.trim() || '',
+    sortCode: formData.sortCode?.trim() || '',
+    accountNumber: formData.accountNumber?.trim() || '',
+    bankReference: formData.bankReference?.trim() || '',
+    payType: normalizePayTypeForApi(formData.payType),
+    rate: Number(formData.rate),
   };
 }
