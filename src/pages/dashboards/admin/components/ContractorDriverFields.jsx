@@ -1,4 +1,5 @@
 import { AlertTriangle } from 'lucide-react';
+import RateIncludesVatNote from '../../../../components/RateIncludesVatNote';
 import {
   EXPIRY_STYLES,
   PAY_TYPES,
@@ -299,6 +300,7 @@ const ContractorDriverFields = ({ formData, errors = {}, onChange, onRadioChange
             placeholder="e.g., 180"
           />
           {errors.rate && <p className="mt-1 text-xs text-red-500">{errors.rate}</p>}
+          <RateIncludesVatNote />
           <p className="mt-1 text-xs text-gray-500">
             {formData.payType === RATE_ON_JOB
               ? 'Paid per job — this default can be changed on each job when creating or allocating'

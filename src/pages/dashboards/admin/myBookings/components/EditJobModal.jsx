@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { X, Save, Loader2, Plus, Trash2 } from 'lucide-react';
 import { toast } from 'react-toastify';
 import axiosInstance from '../../../../../services/axiosInstance';
+import RateIncludesVatNote from '../../../../../components/RateIncludesVatNote';
 
 const EditJobModal = ({ job, onClose, onSave }) => {
   const [form, setForm] = useState({
@@ -231,6 +232,7 @@ const EditJobModal = ({ job, onClose, onSave }) => {
                 {errors.contractorRate && (
                   <p className="mt-1 text-sm text-red-600">{errors.contractorRate}</p>
                 )}
+                <RateIncludesVatNote />
               </div>
             </div>
 

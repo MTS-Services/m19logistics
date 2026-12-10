@@ -1,4 +1,5 @@
 import { PROFILE_INPUT_CLASS } from './profileConstants';
+import RateIncludesVatNote from '../../../../../components/RateIncludesVatNote';
 
 const PAY_TYPE_OPTIONS = [
   { value: 'DAILY', label: 'Daily' },
@@ -86,6 +87,7 @@ const BankPayForm = ({ form, updateField, payFieldsReadOnly = true }) => {
               disabled={payFieldsReadOnly}
               title={payFieldsReadOnly ? 'Set by Admin' : ''}
             />
+            <RateIncludesVatNote />
           </div>
         </div>
       </div>
