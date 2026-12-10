@@ -1,5 +1,6 @@
 import { X } from 'lucide-react';
 import { formatMoney, formatDate } from '../../contractorDummyData';
+import InvoiceIncludesVatNote from '../../../../../components/InvoiceIncludesVatNote';
 
 const statusStyles = {
   Paid: 'bg-green-100 text-green-700',
@@ -54,6 +55,7 @@ const InvoiceViewModal = ({ invoice, onClose }) => {
               <dt className="text-xs font-semibold tracking-wide text-gray-500 uppercase">Amount</dt>
               <dd className="mt-1 text-sm font-medium text-gray-900">
                 {formatMoney(invoice.amount)}
+                <InvoiceIncludesVatNote className="mt-0.5 text-xs font-normal text-gray-500" />
               </dd>
             </div>
             <div>

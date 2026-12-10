@@ -22,6 +22,7 @@ import { toast } from 'react-toastify';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../../../context/AuthContext';
 import { createDeliveryRequest } from '../../../../services/deliveryService';
+import RateIncludesVatNote from '../../../../components/RateIncludesVatNote';
 
 const AdminCreateJob = () => {
   const { user } = useAuth();
@@ -550,6 +551,7 @@ const AdminCreateJob = () => {
                 placeholder="e.g., 45"
               />
               {errors.jobRate && <p className="mt-1 text-base text-red-600">{errors.jobRate}</p>}
+              <RateIncludesVatNote />
             </div>
           )}
         </div>

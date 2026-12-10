@@ -1,5 +1,6 @@
 import { X, Trash2 } from 'lucide-react';
 import { formatMoney } from '../../contractorDummyData';
+import InvoiceIncludesVatNote from '../../../../../components/InvoiceIncludesVatNote';
 
 const InvoiceDeleteModal = ({ invoice, onCancel, onConfirm }) => {
   if (!invoice) return null;
@@ -42,7 +43,10 @@ const InvoiceDeleteModal = ({ invoice, onCancel, onConfirm }) => {
               </div>
               <div className="flex justify-between">
                 <span className="text-gray-600">Amount:</span>
-                <span className="font-medium text-gray-900">{formatMoney(invoice.amount)}</span>
+                <span className="text-right font-medium text-gray-900">
+                  {formatMoney(invoice.amount)}
+                  <InvoiceIncludesVatNote className="mt-0.5 text-xs font-normal text-gray-500" />
+                </span>
               </div>
               <div className="flex justify-between">
                 <span className="text-gray-600">Status:</span>
