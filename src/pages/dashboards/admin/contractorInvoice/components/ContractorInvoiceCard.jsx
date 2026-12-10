@@ -1,4 +1,5 @@
 import { Building, Calendar, CheckCircle, Download, Eye, Package, Trash2 } from 'lucide-react';
+import InvoiceIncludesVatNote from '../../../../../components/InvoiceIncludesVatNote';
 
 const ContractorInvoiceCard = ({
   invoice,
@@ -59,6 +60,7 @@ const ContractorInvoiceCard = ({
           <p className="text-xl font-bold text-gray-900 sm:text-2xl">
             £{Number(invoice.amount || 0).toFixed(2)}
           </p>
+          <InvoiceIncludesVatNote />
           <p className="text-xs text-gray-500">Rate £{Number(invoice.rate || 0).toFixed(2)}</p>
         </div>
       </div>

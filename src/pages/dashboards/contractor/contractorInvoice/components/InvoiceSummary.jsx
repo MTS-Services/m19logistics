@@ -1,5 +1,7 @@
 import { FileText } from 'lucide-react';
 import { formatMoney } from '../../contractorDummyData';
+import RateIncludesVatNote from '../../../../../components/RateIncludesVatNote';
+import InvoiceIncludesVatNote from '../../../../../components/InvoiceIncludesVatNote';
 
 const formatPayType = (payType) => {
   if (!payType) return '—';
@@ -29,7 +31,17 @@ const InvoiceSummary = ({ profile, jobsCount, total, submitting }) => {
         </div> */}
         <div className="flex justify-between">
           <dt className="text-gray-600">Rate</dt>
-          <dd className="font-medium text-gray-900">{formatMoney(profile.rate)}</dd>
+          <dd className="text-right font-medium text-gray-900">
+            {formatMoney(profile.rate)}
+            <RateIncludesVatNote className="mt-0.5 text-xs font-normal text-gray-500" />
+          </dd>
+        </div>
+        <div className="flex justify-between border-t border-gray-100 pt-3">
+          <dt className="text-gray-600">Total</dt>
+          <dd className="text-right font-semibold text-gray-900">
+            {formatMoney(total)}
+            <InvoiceIncludesVatNote className="mt-0.5 text-xs font-normal text-gray-500" />
+          </dd>
         </div>
      
       </dl>

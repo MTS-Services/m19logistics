@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { FileText } from 'lucide-react';
 import { formatMoney } from '../../contractorDummyData';
+import InvoiceIncludesVatNote from '../../../../../components/InvoiceIncludesVatNote';
 
 const invoiceStatusStyles = {
   Paid: 'bg-green-100 text-green-700',
@@ -44,6 +45,7 @@ const InvoiceSnapshot = ({ invoices = [] }) => {
               <p className="mt-2 text-sm font-semibold text-gray-900">
                 {formatMoney(invoice.amount)}
               </p>
+              <InvoiceIncludesVatNote />
             </div>
           ))}
         </div>

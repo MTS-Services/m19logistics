@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { X, PoundSterling, CalendarClock, UserCheck } from 'lucide-react';
+import RateIncludesVatNote from '../../../../../components/RateIncludesVatNote';
 
 const PAY_TYPE_LABELS = {
   DAILY: 'Daily',
@@ -102,6 +103,7 @@ const ContractorRateModal = ({ driver, delivery, onClose, onConfirm }) => {
                   <p className="mt-2 text-sm text-gray-600">
                     This job will be paid under the contractor's existing pay structure.
                   </p>
+                  <RateIncludesVatNote />
                 </div>
               </div>
             </div>
@@ -126,6 +128,7 @@ const ContractorRateModal = ({ driver, delivery, onClose, onConfirm }) => {
                 placeholder="e.g., 45"
               />
               {error && <p className="mt-1 text-sm text-red-600">{error}</p>}
+              <RateIncludesVatNote />
               <p className="mt-2 text-sm text-gray-500">
                 This rate applies only to this job and overrides the contractor's pay structure.
               </p>

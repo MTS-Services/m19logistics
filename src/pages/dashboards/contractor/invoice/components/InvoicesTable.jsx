@@ -1,6 +1,7 @@
 import { Calendar, Briefcase, PoundSterling } from 'lucide-react';
 import { formatMoney, formatDate } from '../../contractorDummyData';
 import InvoiceActionMenu from './InvoiceActionMenu';
+import InvoiceIncludesVatNote from '../../../../../components/InvoiceIncludesVatNote';
 
 const statusStyles = {
   Paid: 'bg-green-100 text-green-700',
@@ -45,6 +46,7 @@ const InvoiceCard = ({ invoice, onView, onDelete }) => (
         <div>
           <p className="text-xs text-gray-500">Amount</p>
           <p className="text-sm font-medium text-gray-900">{formatMoney(invoice.amount)}</p>
+          <InvoiceIncludesVatNote />
         </div>
       </div>
       <div className="col-span-2 flex items-start gap-2">
@@ -109,6 +111,7 @@ const InvoicesTable = ({ invoices, onView, onDelete }) => {
                 <td className="px-6 py-4 text-sm text-gray-600">{invoice.jobs}</td>
                 <td className="px-6 py-4 text-sm font-medium text-gray-900">
                   {formatMoney(invoice.amount)}
+                  <InvoiceIncludesVatNote className="mt-0.5 text-xs font-normal text-gray-500" />
                 </td>
                 <td className="px-6 py-4 text-sm text-gray-600">
                   {formatDate(invoice.issuedAt)}
