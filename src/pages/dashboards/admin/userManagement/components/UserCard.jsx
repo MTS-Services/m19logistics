@@ -1,7 +1,7 @@
 import React from 'react';
-import { Mail, Phone, Edit, Trash2 } from 'lucide-react';
+import { Mail, Phone, Edit, Trash2, Eye } from 'lucide-react';
 
-const UserCard = ({ user, roleConfig, onEdit, onDelete }) => {
+const UserCard = ({ user, roleConfig, onView, onEdit, onDelete }) => {
   const RoleIcon = roleConfig[user.role]?.icon;
   return (
     <div className="overflow-hidden rounded-lg bg-white p-3 text-base shadow-md sm:p-4">
@@ -16,6 +16,13 @@ const UserCard = ({ user, roleConfig, onEdit, onDelete }) => {
           </div>
         </div>
         <div className="flex flex-shrink-0 items-center gap-1">
+          <button
+            onClick={() => onView(user)}
+            className="rounded p-1.5 text-teal-700 hover:bg-teal-50 sm:p-2"
+            title="View details"
+          >
+            <Eye className="h-4 w-4" />
+          </button>
           <button
             onClick={() => onEdit(user)}
             className="rounded p-1.5 text-gray-600 hover:bg-gray-50 sm:p-2"

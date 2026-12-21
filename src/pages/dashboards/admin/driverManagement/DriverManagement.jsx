@@ -38,6 +38,7 @@ import AddEditModal from './components/AddEditModal';
 import AnalyticsModal from './components/AnalyticsModal';
 import DeleteConfirmModal from './components/DeleteConfirmModal';
 import ActionDropdown from './components/ActionDropdown';
+import UserDetailsModal from '../userManagement/components/UserDetailsModal';
 
 const DriverManagement = () => {
   const navigate = useNavigate();
@@ -45,6 +46,7 @@ const DriverManagement = () => {
   const [filterStatus, setFilterStatus] = useState('all');
   const [showAddModal, setShowAddModal] = useState(false);
   const [showEditModal, setShowEditModal] = useState(false);
+  const [showDetailsModal, setShowDetailsModal] = useState(false);
   const [showAnalyticsModal, setShowAnalyticsModal] = useState(false);
   const [showDeleteModal, setShowDeleteModal] = useState(false);
   const [showResetPasswordModal, setShowResetPasswordModal] = useState(false);
@@ -166,6 +168,12 @@ const DriverManagement = () => {
 
   const handleAddDriver = () => {
     setShowAddModal(true);
+  };
+
+  const handleViewDriver = (driver) => {
+    setSelectedDriver(driver);
+    setShowDetailsModal(true);
+    setShowActionDropdown(null);
   };
 
   const handleEditDriver = (driver) => {
@@ -512,6 +520,7 @@ const DriverManagement = () => {
                                 {showActionDropdown === driver.id && (
                                   <ActionDropdown
                                     driver={driver}
+                                    onViewDetails={handleViewDriver}
                                     onViewAnalytics={handleViewAnalytics}
                                     onEdit={handleEditDriver}
                                     onResetPassword={handleResetPassword}
@@ -634,6 +643,7 @@ const DriverManagement = () => {
                             {showActionDropdown === driver.id && (
                               <ActionDropdown
                                 driver={driver}
+                                onViewDetails={handleViewDriver}
                                 onViewAnalytics={handleViewAnalytics}
                                 onEdit={handleEditDriver}
                                 onResetPassword={handleResetPassword}
@@ -666,6 +676,15 @@ const DriverManagement = () => {
         )}
 
         {/* Modals */}
+        {showDetailsModal && selectedDriver && (
+          <UserDetailsModal
+            userId={selectedDriver.id}
+            onClose={() => {
+              setShowDetailsModal(false);
+              setSelectedDriver(null);
+            }}
+          />
+        )}
         {showAddModal && (
           <AddEditModal onClose={() => setShowAddModal(false)} onSuccess={fetchDrivers} />
         )}

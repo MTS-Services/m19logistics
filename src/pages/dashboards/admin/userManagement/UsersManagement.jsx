@@ -28,6 +28,7 @@ import UsersTable from './components/UsersTable';
 import AddEditModal from './components/AddEditModal';
 import ConfirmDeleteModal from './components/ConfirmDeleteModal';
 import CCEmailModal from './components/CCEmailModal';
+import UserDetailsModal from './components/UserDetailsModal';
 // import ResetPasswordModal from './components/ResetPasswordModal';
 import Loading from '../../../../components/Loading';
 
@@ -36,6 +37,7 @@ const UsersManagement = () => {
   const [filterRole, setFilterRole] = useState('all');
   const [showAddModal, setShowAddModal] = useState(false);
   const [showEditModal, setShowEditModal] = useState(false);
+  const [showDetailsModal, setShowDetailsModal] = useState(false);
   const [showDeleteModal, setShowDeleteModal] = useState(false);
   // const [showResetPasswordModal, setShowResetPasswordModal] = useState(false);
   const [selectedUser, setSelectedUser] = useState(null);
@@ -159,6 +161,12 @@ const UsersManagement = () => {
   const handleAddUser = () => {
     setSelectedUser(null);
     setShowAddModal(true);
+  };
+
+  const handleViewUser = (user) => {
+    setSelectedUser(user);
+    setShowDetailsModal(true);
+    setShowActionDropdown(null);
   };
 
   const handleEditUser = (user) => {
@@ -360,6 +368,7 @@ const UsersManagement = () => {
                     key={user.id}
                     user={user}
                     roleConfig={roleConfig}
+                    onView={handleViewUser}
                     onEdit={handleEditUser}
                     onDelete={handleDeleteUser}
                   />
@@ -373,6 +382,7 @@ const UsersManagement = () => {
                   roleConfig={roleConfig}
                   showActionDropdown={showActionDropdown}
                   setShowActionDropdown={setShowActionDropdown}
+                  handleViewUser={handleViewUser}
                   handleEditUser={handleEditUser}
                   handleDeleteUser={handleDeleteUser}
                   handleCCEmail={handleCCEmail}
@@ -464,6 +474,16 @@ const UsersManagement = () => {
                     };
                     setUsers((prev) => [mapped, ...prev]);
                   }
+                }}
+              />
+            )}
+
+            {showDetailsModal && selectedUser && (
+              <UserDetailsModal
+                userId={selectedUser.id}
+                onClose={() => {
+                  setShowDetailsModal(false);
+                  setSelectedUser(null);
                 }}
               />
             )}

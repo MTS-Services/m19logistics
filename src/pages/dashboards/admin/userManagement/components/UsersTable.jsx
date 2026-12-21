@@ -1,11 +1,12 @@
 import React, { useEffect, useRef } from 'react';
-import { Mail, Phone, EllipsisVertical, Edit, Trash2, AtSign } from 'lucide-react';
+import { Mail, Phone, EllipsisVertical, Edit, Trash2, AtSign, Eye } from 'lucide-react';
 
 const UsersTable = ({
   users,
   roleConfig,
   showActionDropdown,
   setShowActionDropdown,
+  handleViewUser,
   handleEditUser,
   handleDeleteUser,
   handleCCEmail,
@@ -99,6 +100,14 @@ const UsersTable = ({
                         }`}
                       >
                         <div className="py-1">
+                          <button
+                            onClick={() => handleViewUser(user)}
+                            className="flex w-full items-center gap-3 px-4 py-2.5 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-50"
+                          >
+                            <Eye className="h-4 w-4 text-gray-500" />
+                            View Details
+                          </button>
+                          <div className="mx-3 border-t border-gray-100" />
                           <button
                             onClick={() => handleEditUser(user)}
                             className="flex w-full items-center gap-3 px-4 py-2.5 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-50"

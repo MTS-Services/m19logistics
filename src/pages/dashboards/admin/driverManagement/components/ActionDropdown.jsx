@@ -1,8 +1,9 @@
 import React, { useRef, useEffect, useState } from 'react';
-import { BarChart3, Edit, Key, Trash2, CheckCircle, XCircle, CalendarDays } from 'lucide-react';
+import { Edit, Trash2, CheckCircle, XCircle, CalendarDays, Eye } from 'lucide-react';
 
 const ActionDropdown = ({
   driver,
+  onViewDetails,
   onViewAnalytics,
   onEdit,
   onResetPassword,
@@ -89,6 +90,14 @@ const ActionDropdown = ({
       }}
     >
       <div ref={dropdownRef} className="py-1">
+        <button
+          onClick={() => onViewDetails(driver)}
+          className="flex w-full items-center gap-3 px-4 py-2.5 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-50"
+        >
+          <Eye className="h-4 w-4 text-gray-500" />
+          View Details
+        </button>
+        <div className="mx-3 border-t border-gray-100" />
         <button
           onClick={() => onEdit(driver)}
           className="flex w-full items-center gap-3 px-4 py-2.5 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-50"
