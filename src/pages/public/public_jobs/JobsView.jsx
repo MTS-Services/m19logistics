@@ -206,7 +206,7 @@ We welcome people from all backgrounds and value the different skills and perspe
               Current Opportunities
             </h2>
             <p className="mx-auto mt-4 max-w-2xl text-lg text-gray-600">
-              We're always looking for talented individuals to join our growing team
+              We're always looking for talented individuals to join our growing Team
             </p>
           </div>
 
