@@ -253,7 +253,7 @@ We welcome people from all backgrounds and value the different skills and perspe
             <div className="mb-12 text-center">
               <h2 className="text-3xl font-extrabold text-gray-900 sm:text-4xl">Apply Now</h2>
               <p className="mx-auto mt-4 max-w-2xl text-lg text-gray-600">
-                Get in touch with us to discuss your Application
+                Get in touch with us to discuss Your Application
               </p>
             </div>
 
