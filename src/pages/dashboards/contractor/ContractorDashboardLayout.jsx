@@ -134,7 +134,7 @@ const ContractorDashboardLayout = () => {
               </div>
             ))}
           </nav>
-
+{/* Logout button */}
           <div className="border-t border-gray-700 p-4">
             <button
               onClick={handleLogout}
